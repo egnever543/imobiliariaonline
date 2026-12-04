@@ -132,6 +132,10 @@ const TOOLS: Tool[] = [
     href: "/admin/fotos", name: "Fotos para vídeo", desc: "Coletar a galeria de fotos de cada imóvel",
     info: "Puxa 6–15 fotos de cada anúncio (base do gerador de vídeo). Imóveis novos já vêm com as fotos; aqui você preenche os que já estavam na base.",
   },
+  {
+    href: "/admin/videos", name: "Vídeos", desc: "Gerar roteiro e enfileirar o vídeo do imóvel",
+    info: "Escolhe um imóvel com fotos, gera o roteiro por IA (gancho, narração, cenas, preço, CTA) e cria o job na fila. O render é feito pelo worker no seu computador.",
+  },
 ];
 
 function InfoDot({ text }: { text: string }) {
