@@ -7,6 +7,7 @@
 // (evita o timeout de funções serverless da Vercel e dá barra de progresso).
 
 import { fetchReadable } from "./jina";
+import { fetchPhotos } from "./photos";
 import { extractListingLinks } from "./links";
 import { extractListing } from "./extract";
 import { normalizeListing } from "./normalize";
@@ -259,6 +260,18 @@ export async function ingestOne(
     }
 
     await saveListing(canonical);
+
+    // galeria de fotos para vídeo (grátis, tolerante: a coluna `photos` pode
+    // ainda não existir — migration 0013). Não falha a coleta.
+    try {
+      const photos = await fetchPhotos(url);
+      if (photos.length) {
+        await getServiceClient().from("listings").update({ photos }).eq("source_url", url);
+      }
+    } catch {
+      /* coluna photos ausente ou falha de rede: ignora */
+    }
+
     return { url, saved: true, via, model, inputTokens, outputTokens, estimatedCostUSD };
   } catch (err) {
     return {

@@ -128,6 +128,10 @@ const TOOLS: Tool[] = [
     href: "/admin/geo", name: "Corrigir localização", desc: "Fixar no mapa imóveis sem coordenada",
     info: "Lista imóveis sem posição no mapa. Você ajusta o endereço e re-geocodifica, ou clica no mapa para fixar o ponto.",
   },
+  {
+    href: "/admin/fotos", name: "Fotos para vídeo", desc: "Coletar a galeria de fotos de cada imóvel",
+    info: "Puxa 6–15 fotos de cada anúncio (base do gerador de vídeo). Imóveis novos já vêm com as fotos; aqui você preenche os que já estavam na base.",
+  },
 ];
 
 function InfoDot({ text }: { text: string }) {
